@@ -1,0 +1,21 @@
+on:
+  push:
+    branches: [main]
+
+job:
+  Deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      -name: Checkout Code
+       uses: actions/checkout@v6
+
+      -name: Setup Node
+       uses: actions/setup-node@v5
+
+      -name: Install dependencies
+       run: npm ci
+
+      -name: Build app
+       run: npm run build
