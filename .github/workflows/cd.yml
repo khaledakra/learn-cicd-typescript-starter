@@ -2,7 +2,7 @@ on:
   push:
     branches: [main]
 
-job:
+jobs:
   Deploy:
     name: deploy
     runs-on: ubuntu-latest
